@@ -1,8 +1,15 @@
 /* ===== SỬA THÔNG TIN Ở ĐÂY ===== */
-const STATS = { 'Họ tên': 'Nguyễn Thị Khánh Nguyên', 'Năm sinh': '2001', 'Quê quán': 'Bến Tre' };
-// Chưa có liên hệ thì để mảng trống: web sẽ hiện "Liên hệ đang cập nhật".
-// Khi có, thêm ví dụ: { label: 'ĐIỆN THOẠI / ZALO', text: '0900 000 000', link: 'tel:0900000000' },
-const CONTACTS = [];
+const STATS = {
+  'Họ tên': 'Nguyễn Thị Khánh Nguyên', 'Năm sinh': '2001', 'Quê quán': 'Bến Tre',
+  'Chiều cao': '1m62', 'Cân nặng': '47 kg', 'Số đo 3 vòng': '80 - 63 - 85',
+  'Size áo / quần': 'M / M', 'Size giày': '37', 'Khu vực': 'TP.HCM'
+};
+// link: để trống nếu chưa có. Nếu mảng trống, web hiện "Liên hệ đang cập nhật".
+const CONTACTS = [
+  { label: 'ĐIỆN THOẠI', text: '0368 002 664', link: 'tel:0368002664' },
+  { label: 'ZALO', text: 'Khánh Nguyên', link: 'https://zalo.me/0368002664' },
+  { label: 'FACEBOOK', text: 'Xem Facebook ↗', link: 'https://www.facebook.com/share/1FPxZ3JCYJ/?mibextid=wwXIfr' }
+];
 /* Thay ảnh: ghi đè ten.jpg (bản lớn) và ten-sm.jpg (bản nhỏ) trong thư mục images.
    r = tỉ lệ rộng/cao, f = vị trí khuôn mặt khi cắt ảnh, t = chú thích
    moclien, hocsinhmy, duongpho đang cắt từ ảnh xuất của Canva; có ảnh gốc thì ghi đè để nét hơn. */
@@ -150,6 +157,7 @@ CONTACTS.forEach((c) => {
   el('strong', '', d).textContent = c.label;
   const v = el(c.link ? 'a' : 'span', '', d);
   v.textContent = c.text; if (c.link) v.href = c.link;
+  if (c.link.startsWith('http')) { v.target = '_blank'; v.rel = 'noopener'; }
 });
 
 /* Menu điện thoại */

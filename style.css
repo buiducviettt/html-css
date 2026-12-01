@@ -220,3 +220,7 @@ footer .eyebrow{color:var(--bg);margin-bottom:8px}
   .pola-sec .polas figure{padding:6px 6px 18px}
 }
 @media (max-width:640px){.hero .center{grid-column:1;grid-row:auto}}
+#stats div,#stats div:first-child{grid-template-columns:120px minmax(0,1fr);padding:16px 0}
+.about{align-items:start}
+.contacts a{display:inline-block;padding:8px 0}
+@media (max-width:640px){#stats div,#stats div:first-child{grid-template-columns:100px minmax(0,1fr)}}
