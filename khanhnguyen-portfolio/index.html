@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khánh Nguyên — Photo Model</title>
+<meta name="description" content="Portfolio người mẫu ảnh Nguyễn Thị Khánh Nguyên (sinh năm 2001, quê Bến Tre): concept Phố Xưa, học sinh Mỹ, đường phố, Mộc Liên.">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:title" content="Khánh Nguyên — Photo Model">
+<meta property="og:image" content="images/moclien.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="intro" aria-hidden="true"><span>KHÁNH NGUYÊN</span></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="logo" href="#top">KHÁNH NGUYÊN</a>
+  <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <div class="menu" id="menu">
+    <a href="#about">Giới thiệu</a><a href="#persona">Hoá thân</a><a href="#editorial">Phố xưa</a><a href="#pride">Tự hào</a><a href="#booking">Booking</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <span class="star" style="top:6%;left:7%">✦</span><span class="star" style="top:18%;right:8%;animation-delay:-.8s">✧</span><span class="star" style="bottom:20%;left:4%;animation-delay:-1.5s">✧</span><span class="star" style="bottom:8%;right:6%;animation-delay:-.4s">✦</span>
+  <div class="hero-text">
+    <small class="eyebrow">PORTFOLIO / PHOTO MODEL</small>
+    <h1 aria-label="Khánh Nguyên"><span class="word" data-split>KHÁNH</span> <span class="word accent" data-split>NGUYÊN</span></h1>
+    <p class="sub">Photo Model</p>
+    <a class="btn" href="#persona">Xem portfolio ↗</a>
+    <p class="scroll-cue">Cuộn để khám phá</p>
+  </div>
+  <div class="center"><div class="photo kenburns" data-img="moclien" data-ratio="3/4" data-eager></div></div>
+</header>
+
+<div class="bigtext" aria-hidden="true"><div data-scrollx>PHỐ XƯA ✦ HỌC SINH MỸ ✦ ĐƯỜNG PHỐ ✦ MỘC LIÊN</div></div>
+
+<section class="about" id="about">
+  <div class="title reveal"><small>01 / CHÂN DUNG</small><h2>Giới thiệu</h2></div>
+  <div class="reveal"><dl id="stats"></dl></div>
+</section>
+
+<section class="persona" id="persona" aria-label="Hoá thân">
+  <div class="stick">
+    <h2 class="persona-title">Hoá thân</h2>
+    <article class="scene" style="--c:#2b1d14">
+      <span class="ghost" aria-hidden="true">PHỐ XƯA</span>
+      <div class="scene-photo" data-scene="curtain"></div>
+      <div class="scene-text"><small>02 / PORTFOLIO — 01 / 04</small><h3>Concept Phố Xưa</h3></div>
+    </article>
+    <article class="scene" style="--c:#3a1620">
+      <span class="ghost" aria-hidden="true">HỌC SINH</span>
+      <div class="scene-photo" data-scene="hocsinhmy"></div>
+      <div class="scene-text"><small>02 / PORTFOLIO — 02 / 04</small><h3>Concept học sinh Mỹ</h3></div>
+    </article>
+    <article class="scene" style="--c:#16302a">
+      <span class="ghost" aria-hidden="true">ĐƯỜNG PHỐ</span>
+      <div class="scene-photo" data-scene="duongpho"></div>
+      <div class="scene-text"><small>02 / PORTFOLIO — 03 / 04</small><h3>Concept đường phố</h3></div>
+    </article>
+    <article class="scene" style="--c:#3a2512">
+      <span class="ghost" aria-hidden="true">MỘC LIÊN</span>
+      <div class="scene-photo" data-scene="moclien"></div>
+      <div class="scene-text"><small>02 / PORTFOLIO — 04 / 04</small><h3>Concept Mộc Liên</h3></div>
+    </article>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hint" aria-hidden="true">Cuộn để hoá thân ↓</div>
+  </div>
+</section>
+
+<section class="block" id="editorial">
+  <div class="title reveal"><small>03 / KHUNG HÌNH</small><h2>Phố xưa</h2></div>
+  <div class="shots three street">
+    <figure class="wipe"><div class="photo" data-img="sewing" data-ratio="3/4"></div></figure>
+    <figure class="wipe"><div class="photo" data-img="stairs" data-ratio="3/4"></div></figure>
+    <figure class="wipe"><div class="photo" data-img="curtain" data-ratio="3/4"></div></figure>
+  </div>
+</section>
+
+<section class="block pola-sec" id="pride">
+  <div class="title reveal"><small>04 / VIỆT NAM</small><h2>Tự hào</h2><p>Một góc nhìn dịu dàng về vẻ đẹp Việt Nam.</p></div>
+  <div class="polas" id="polas"></div>
+</section>
+
+<footer id="booking">
+  <small class="eyebrow">05 / BOOKING</small>
+  <h2 class="reveal">BOOKING</h2>
+  <div class="contacts" id="contacts"></div>
+  <p class="foot-line">KHÁNH NGUYÊN · PHOTO MODEL</p>
+</footer>
+
+<a class="fab" href="#booking">Đặt lịch ✦</a>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn" hidden>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <div><button type="button" data-lb="-1" aria-label="Ảnh trước">←</button><button type="button" data-lb="0">Đóng ✕</button><button type="button" data-lb="1" aria-label="Ảnh sau">→</button></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
