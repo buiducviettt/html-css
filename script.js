@@ -1,33 +1,20 @@
 /* ===== SỬA THÔNG TIN Ở ĐÂY ===== */
-const STATS = {
-  'HỌ TÊN': 'Nguyễn Thị Khánh Nguyên', 'NĂM SINH': '2001', 'QUÊ QUÁN': 'Bến Tre',
-  'CHIỀU CAO': 'Đang cập nhật', 'CÂN NẶNG': 'Đang cập nhật', 'SỐ ĐO 3 VÒNG': 'Đang cập nhật',
-  'SIZE ÁO / QUẦN': 'Đang cập nhật', 'SIZE GIÀY': 'Đang cập nhật', 'KHU VỰC': 'Đang cập nhật'
-};
-// link: để trống nếu chưa có. Ví dụ: 'tel:0900000000', 'mailto:ten@email.com', 'https://instagram.com/ten'
-const CONTACTS = [
-  { label: 'ĐIỆN THOẠI / ZALO', text: 'Đang cập nhật', link: '' },
-  { label: 'EMAIL', text: 'Đang cập nhật', link: '' },
-  { label: 'INSTAGRAM / TIKTOK', text: 'Đang cập nhật', link: '' },
-  { label: 'BẢNG GIÁ', text: 'Đang cập nhật', link: '' }
-];
-/* Thêm ảnh mới: bỏ ten.jpg và ten-sm.jpg vào thư mục images, rồi thêm 1 dòng.
-   r = tỉ lệ rộng/cao, f = vị trí khuôn mặt khi cắt ảnh, t = chú thích */
+const STATS = { 'Họ tên': 'Nguyễn Thị Khánh Nguyên', 'Năm sinh': '2001', 'Quê quán': 'Bến Tre' };
+// Chưa có liên hệ thì để mảng trống: web sẽ hiện "Liên hệ đang cập nhật".
+// Khi có, thêm ví dụ: { label: 'ĐIỆN THOẠI / ZALO', text: '0900 000 000', link: 'tel:0900000000' },
+const CONTACTS = [];
+/* Thay ảnh: ghi đè ten.jpg (bản lớn) và ten-sm.jpg (bản nhỏ) trong thư mục images.
+   r = tỉ lệ rộng/cao, f = vị trí khuôn mặt khi cắt ảnh, t = chú thích
+   moclien, hocsinhmy, duongpho đang cắt từ ảnh xuất của Canva; có ảnh gốc thì ghi đè để nét hơn. */
 const PHOTOS = {
-  yellow: { r: '3/4', f: '49% 36%', t: 'Tường vàng' },
-  lotus: { r: '1543/1080', f: '64% 30%', t: 'Sen và nàng' },
-  summer: { r: '3/4', f: '52% 40%', t: 'Mùa hè xanh' },
-  flowers: { r: '1016/1444', f: '35% 60%', t: 'Giấu nụ cười sau hoa' },
-  sewing: { r: '1170/1557', f: '35% 35%', t: 'Bên máy may cũ' },
-  book: { r: '1044/1562', f: '50% 30%', t: 'Trang sách dở' },
-  garden: { r: '1072/1598', f: '40% 52%', t: 'Nụ cười giữa vườn hồng' },
-  tank: { r: '3/4', f: '58% 45%', t: 'Cờ bay trong nắng' },
-  curtain: { r: '3/4', f: '52% 25%', t: 'Sau tấm rèm hoa' },
-  bench: { r: '1512/2048', f: '70% 35%', t: 'Bên khung cửa' },
-  stairs: { r: '9/16', f: '47% 60%', t: 'Bậc thang đèn lồng' },
-  salute: { r: '3/4', f: '48% 32%', t: 'Chào ngày nắng' },
-  flag: { r: '3/4', f: '58% 45%', t: 'Dưới tán hoa sứ' },
-  wave: { r: '3/4', f: '50% 62%', t: 'Vẫy cờ dưới hàng cây' }
+  moclien: { r: '576/760', f: '66% 30%', t: 'Concept Mộc Liên' },
+  curtain: { r: '3/4', f: '52% 25%', t: 'Concept Phố Xưa' },
+  hocsinhmy: { r: '504/554', f: '60% 48%', t: 'Concept học sinh Mỹ' },
+  duongpho: { r: '500/629', f: '55% 68%', t: 'Concept đường phố' },
+  sewing: { r: '1170/1557', f: '35% 35%', t: 'Phố xưa' },
+  stairs: { r: '9/16', f: '47% 60%', t: 'Phố xưa' },
+  tank: { r: '3/4', f: '58% 45%', t: 'Tự hào' },
+  flag: { r: '3/4', f: '58% 45%', t: 'Tự hào' }
 };
 /* ================================ */
 
@@ -123,13 +110,12 @@ $$('[data-img]').forEach((node) => {
 });
 $$('[data-scene]').forEach((box) => place(box, box.dataset.scene, { ratio: 'fill' }));
 
-/* Polaroid */
-const tilts = [-5, 3, -2];
-['salute', 'flag', 'wave'].forEach((k, i) => {
+/* Tự hào: ảnh lớn bên trái, ảnh nhỏ bên phải */
+const tilts = [-3, 3];
+['tank', 'flag'].forEach((k, i) => {
   const fig = el('figure', 'reveal', $('#polas'));
   fig.style.setProperty('--tilt', `${tilts[i]}deg`);
   place(fig, k, { ratio: '3/4' });
-  el('figcaption', '', fig).textContent = PHOTOS[k].t;
 });
 
 /* Hoá thân: màn hình đứng yên, cuộn tới đâu nhân vật mới mở ra tới đó */
@@ -158,6 +144,7 @@ Object.entries(STATS).forEach(([k, v]) => {
   const d = el('div', '', $('#stats'));
   el('dt', '', d).textContent = k; el('dd', '', d).textContent = v;
 });
+if (!CONTACTS.length) el('p', '', $('#contacts')).textContent = 'Liên hệ đang cập nhật';
 CONTACTS.forEach((c) => {
   const d = el('div', '', $('#contacts'));
   el('strong', '', d).textContent = c.label;
@@ -214,7 +201,7 @@ addEventListener('resize', onScroll);
 
 /* Nghiêng 3D theo chuột (chỉ máy tính) */
 if (canHover && !calm) {
-  $$('.shots .photo, .about .photo').forEach((n) => {
+  $$('.shots .photo').forEach((n) => {
     n.addEventListener('mousemove', (e) => {
       const r = n.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
